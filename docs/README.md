@@ -16,7 +16,7 @@
 
 ### `architecture/` — как устроено («что есть»)
 
-- [01-overview.md](./architecture/01-overview.md) — слои, порты, поток запуска, blueprint
+- [01-overview.md](./architecture/01-overview.md) — слои, порты, поток запуска
 - [02-arch-roles.md](./architecture/02-arch-roles.md) — канон arch-модели (генерируется из arch.model.json, не править руками)
 - [arch.model.json](./architecture/arch.model.json) — модель границ: 40 ролей (spring4/spring27 послойно), Clean-бекенды, FSD-фронты (ADR-014, ADR-015)
 
