@@ -1,0 +1,792 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-10T15:50:51.764Z",
+ "lamport": 158,
+ "events": 158,
+ "seq": {
+  "task": 0,
+  "pending": 0,
+  "itemPending": 0
+ },
+ "tasks": [],
+ "pendings": [],
+ "freeze": {
+  "rows": [],
+  "meta": {}
+ },
+ "items": [
+  {
+   "feature": 14,
+   "itemId": "R1",
+   "ord": 1,
+   "text": "E2E покрывает все роли и все действия: покупатель, продавец, модератор, админ",
+   "source": "автор, опрос 2026-10-19, в. 37: «все роли и все действия. про роли писал.»",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    1,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 14,
+   "itemId": "R2",
+   "ord": 2,
+   "text": "Сценарии прогоняются на каждой паре фронт × бекенд (2 × 7 = 14 комбинаций)",
+   "source": "автор, опрос 2026-10-19, в. 21: «тесты e2e чтобы ВЕЗДЕ были!»; конкретика матрицы — выведено агентом",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    2,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 14,
+   "itemId": "R3",
+   "ord": 3,
+   "text": "Сквозной кейс общей БД: заказ, созданный через один бекенд, виден через второй",
+   "source": "автор, в. 13: «типо это просто один и тот же сервис на разном написанный» (выведено агентом)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    3,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 14,
+   "itemId": "R4",
+   "ord": 4,
+   "text": "Инструмент — Playwright",
+   "source": "выведено агентом (исходное ТЗ допускало Playwright/Cypress; выбран Playwright)",
+   "priority": "should",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    4,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 15,
+   "itemId": "R1",
+   "ord": 1,
+   "text": "Полная e2e-матрица 2×7 подключается к CI в конце разработки",
+   "source": "автор, опрос 2026-10-19, в. 36: «минут немного жалко, сделаем такое В КОНЦЕ разработки.»",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    5,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 15,
+   "itemId": "R2",
+   "ord": 2,
+   "text": "На каждый push — быстрый контур: линт, типы, юниты, conformance, smoke-e2e одной пары",
+   "source": "автор, в. 35: «быстрее и стабильнее» (состав контура выведен агентом)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    6,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 15,
+   "itemId": "R3",
+   "ord": 3,
+   "text": "Раннеры ubuntu — совпадают с целевой средой",
+   "source": "выведено агентом (ADR-009, автор в. 27: «у меня WSL сейчас! Так что все именно под него!»)",
+   "priority": "should",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    7,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 16,
+   "itemId": "R1",
+   "ord": 1,
+   "text": "Команда извлечения создаёт автономный репозиторий «1 фронт + 1 бекенд» из мегарепы",
+   "source": "автор, приложение к ТЗ: «нужно иметь функцию из этой репы собрать моно-репо для определенного стека - например Quasar + NestJS. Прямо отдельный репозиторий»",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    8,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 16,
+   "itemId": "R2",
+   "ord": 2,
+   "text": "Экстракт выглядит самостоятельным проектом под выбранный стек",
+   "source": "автор, приложение к ТЗ: «который типо \"так и делался\"»",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    9,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 16,
+   "itemId": "R3",
+   "ord": 3,
+   "text": "Состав экстракта: lockfile, свой README, dry-run, опциональный CI (--ci), git init с честным initial commit",
+   "source": "автор, в. 38: «на твой выбор» (решение агента, ADR-010)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    10,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 16,
+   "itemId": "R4",
+   "ord": 4,
+   "text": "Фабрика публична в мегарепе; история экстрактов не фальсифицируется",
+   "source": "автор, в. 3: «репа публичная» (позиционирование — выведено агентом, ADR-010)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    11,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 17,
+   "itemId": "R1",
+   "ord": 1,
+   "text": "Живое демо-стенд отложено; демонстрация — только видео",
+   "source": "автор, опрос 2026-10-19, в. 39: «живое демо откладываем, только видео делаем.»",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    12,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 17,
+   "itemId": "R2",
+   "ord": 2,
+   "text": "Сценарий видео: панель → комбо → покупка → смена бекенда на лету → админка → фабрика",
+   "source": "выведено агентом (сценарий из фич 06, 02, 16)",
+   "priority": "should",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    13,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R1",
+   "ord": 1,
+   "text": "`pnpm k8s:up` идемпотентно приводит стенд в рабочее состояние: кластер, образы, манифесты, rollout'ы, миграции+сиды",
+   "source": "выведено агентом — план фазы 6, утверждён автором 2026-10-29 («Да, давай»)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    14,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R2",
+   "ord": 2,
+   "text": "Traefik-ingress маршрутизирует `/api` → NestJS и `/` → фронт; доступ с Windows по http://localhost:8080",
+   "source": "выведено агентом — план фазы 6, утверждён автором 2026-10-29",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    15,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R3",
+   "ord": 3,
+   "text": "Все деплойменты несут readiness/liveness-пробы; неготовый под не получает трафик",
+   "source": "выведено агентом — план фазы 6, утверждён автором 2026-10-29",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    16,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R4",
+   "ord": 4,
+   "text": "`pnpm k8s:down` удаляет кластер целиком; `k8s:status` показывает состояние без изменений",
+   "source": "выведено агентом — план фазы 6, утверждён автором 2026-10-29",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    17,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R5",
+   "ord": 5,
+   "text": "Секреты кластера генерируются из локального `.env` (в git секретов нет — принцип AGENTS.md)",
+   "source": "AGENTS.md: «Секреты — только локальные .env» (расширение на k8s)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    18,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R6",
+   "ord": 6,
+   "text": "Дефолтный путь `pnpm doctor/setup/start` не изменяется; k8s-стенд включается только явно",
+   "source": "ADR-003 «явные команды вместо postinstall-магии»",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    19,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R7",
+   "ord": 7,
+   "text": "`pnpm k8s:load` проводит нагрузочный прогон k6 с таймлайном реплик HPA",
+   "source": "выведено агентом — план 6.2 (утверждён автором 2026-10-29, «Да, давай дальше»)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    20,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R8",
+   "ord": 8,
+   "text": "Оба бекенда доступны за одним ingress: /api → nestjs, /api/laravel → laravel (свой stripPrefix)",
+   "source": "ADR-006 + план 6.2 (утверждён автором 2026-10-29)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    21,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R9",
+   "ord": 9,
+   "text": "Стенд несёт наблюдаемость: метрики приложений и логи собираются (Prometheus/Loki), дашборд Grafana провижинится из репы, наружу :8180",
+   "source": "выведено агентом — план 6.3 (утверждён автором 2026-10-29, «Давай сразу все этапы»)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    22,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 18,
+   "itemId": "R10",
+   "ord": 10,
+   "text": "Ночная CI-джоба поднимает стенд в kind на чистом раннере и проверяет контракт через оба бекенда",
+   "source": "выведено агентом — план 6.4 (утверждён автором 2026-10-29, «Давай сразу все этапы»)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    23,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 19,
+   "itemId": "R1",
+   "ord": 1,
+   "text": "Полная реализация контракта (34 операции) на самом свежем Java-стеке — Spring Boot 4.x",
+   "source": "автор, 2026-10-30: «мы берем сразу ОБЕ - java-spring-4 и java-spring-2.7 2 бекенда у нас будут»",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    24,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 19,
+   "itemId": "R2",
+   "ord": 2,
+   "text": "Взаимозаменяемость с остальными бекендами: общие БД/S3/JWT, инвариант «активен один» (ADR-006)",
+   "source": "выведено агентом (правила репы, ADR-006)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    25,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 19,
+   "itemId": "R3",
+   "ord": 3,
+   "text": "Conformance 17/17 против общего раннера (ADR-005)",
+   "source": "выведено агентом (ADR-005, «Каждый новый эндпоинт…» — AGENTS.md)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    26,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 19,
+   "itemId": "R4",
+   "ord": 4,
+   "text": "Схема БД — только общие SQL-миграции; собственных миграций нет (ADR-002)",
+   "source": "выведено агентом (ADR-002)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    27,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 19,
+   "itemId": "R5",
+   "ord": 5,
+   "text": "Обвязка: панель, e2e-матрица `--back=spring4`, doctor",
+   "source": "выведено агентом (правила DoD, AGENTS.md)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    28,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 19,
+   "itemId": "R6",
+   "ord": 6,
+   "text": "Docker-образ, экстракты фабрики, k8s-стенд — следующие ходы (roadmap 5.5), не входят в первый ход",
+   "source": "выведено агентом (объём заказа, ADR-015 «Последствия»)",
+   "priority": "should",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    29,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 20,
+   "itemId": "R1",
+   "ord": 1,
+   "text": "Полная реализация контракта (34 операции) на «самом популярном легаси» — Spring Boot 2.7.18, Java 8-код, javax.*",
+   "source": "автор, 2026-10-30: «мы берем сразу ОБЕ - java-spring-4 и java-spring-2.7 2 бекенда у нас будут»",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    30,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 20,
+   "itemId": "R2",
+   "ord": 2,
+   "text": "Взаимозаменяемость с остальными бекендами: общие БД/S3/JWT, инвариант «активен один» (ADR-006)",
+   "source": "выведено агентом (правила репы, ADR-006)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    31,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 20,
+   "itemId": "R3",
+   "ord": 3,
+   "text": "Conformance 17/17 против общего раннера (ADR-005)",
+   "source": "выведено агентом (ADR-005)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    32,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 20,
+   "itemId": "R4",
+   "ord": 4,
+   "text": "Схема БД — только общие SQL-миграции; собственных миграций нет (ADR-002)",
+   "source": "выведено агентом (ADR-002)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    33,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 20,
+   "itemId": "R5",
+   "ord": 5,
+   "text": "Обвязка: панель, e2e-матрица `--back=spring27`, doctor",
+   "source": "выведено агентом (правила DoD, AGENTS.md)",
+   "priority": "must",
+   "state": "",
+   "agentDone": {
+    "done": true,
+    "note": "сделал (сессия 12: контракт полн., conformance 17/17, e2e quasar 5/5, обвязка — см. log сессии 12)"
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    34,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "feature": 20,
+   "itemId": "R6",
+   "ord": 6,
+   "text": "Docker-образ, экстракты фабрики, k8s-стенд — следующие ходы (roadmap 5.5)",
+   "source": "выведено агентом (объём заказа, ADR-015 «Последствия»)",
+   "priority": "should",
+   "state": "",
+   "agentDone": {
+    "done": false,
+    "note": ""
+   },
+   "humanLevel": null,
+   "humanDate": "",
+   "humanActor": "",
+   "humanNote": "",
+   "updatedAt": "2026-10-30",
+   "lw": [
+    35,
+    "r-2ac289da"
+   ]
+  }
+ ],
+ "itemPendings": [],
+ "claimMarks": [],
+ "meta": {}
+}
