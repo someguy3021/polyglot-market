@@ -1,15 +1,15 @@
 # Polyglot Market — Документация
 
-> **Статус:** живая карта · **Обновлено:** 2026-10-29 · **Тир:** T2 (dev-standard v1.10)
+> **Статус:** живая карта · **Обновлено:** 2026-12-11 · **Тир:** T2 (dev-standard v1.10)
 > **Суть:** карта всей документации + панель текущего состояния. L0-файл: агент читает всегда, первым после AGENTS.md.
 > **Связанное:** [../AGENTS.md](../AGENTS.md)
 
-Монорепа-витрина для вакансий: интернет-маркетплейс (4 роли: покупатель/продавец/админ/модератор) с единым OpenAPI-контрактом, четырьмя бекендами (Laravel, NestJS, spring4 на Spring Boot 4, spring27 на Spring Boot 2.7 легаси) и семью фронтами (Quasar, Vue 2, Angular, React, Nuxt, Next, SvelteKit), общей PostgreSQL+MinIO, веб-панелью управления и фабрикой автономных экстракт-репо. Ключевое обещание: один и тот же фронт работает с любым бекендом без единой правки — доказано conformance-тестами и e2e-матрицей. Приоритетный читатель — ИИ-скринер (решение автора, 2026-10-19).
+Монорепа-витрина для вакансий: интернет-маркетплейс (4 роли: покупатель/продавец/админ/модератор) с единым OpenAPI-контрактом, пятью бекендами (Laravel, NestJS, spring4 на Spring Boot 4, spring27 на Spring Boot 2.7 легаси, go на Go 1.27 + Gin) и семью фронтами (Quasar, Vue 2, Angular, React, Nuxt, Next, SvelteKit), общей PostgreSQL+MinIO, веб-панелью управления и фабрикой автономных экстракт-репо. Ключевое обещание: один и тот же фронт работает с любым бекендом без единой правки — доказано conformance-тестами и e2e-матрицей. Приоритетный читатель — ИИ-скринер (решение автора, 2026-10-19).
 
 ## Сейчас
 
 - Фаза: 5 «фабрика и витрина» [В РАБОТЕ] — [phase-5-фаза-5-фабрика-и-витрина.md](./roadmap/phase-5-фаза-5-фабрика-и-витрина.md)
-- Последняя сессия: 12 (2026-10-30) — витрина выросла до 4 бекендов: spring4 (Spring Boot 4.1.2, …
+- Последняя сессия: 13 (2026-12-11) — 5-й бекенд go (Go 1.27.5 + Gin + pgx, :8040): conformance 17/17, юниты 7/7, arch check 0, ADR-016
 - Горячее: [open-questions.md](./open-questions.md)
 
 ## Карта документации
@@ -18,7 +18,7 @@
 
 - [01-overview.md](./architecture/01-overview.md) — слои, порты, поток запуска
 - [02-arch-roles.md](./architecture/02-arch-roles.md) — канон arch-модели (генерируется из arch.model.json, не править руками)
-- [arch.model.json](./architecture/arch.model.json) — модель границ: 40 ролей (spring4/spring27 послойно), Clean-бекенды, FSD-фронты (ADR-014, ADR-015)
+- [arch.model.json](./architecture/arch.model.json) — модель границ: 45 ролей (spring4/spring27/go послойно), Clean-бекенды, FSD-фронты (ADR-014, ADR-015, ADR-016)
 
 ### `features/` — как работают фичи (сценарии)
 
@@ -42,6 +42,7 @@
 - [18](./features/18-k8s-стенд-деплой-стека-в-локальный-кластер.md) — k8s-стенд: kind, ingress, пробы
 - [19](./features/19-бекенд-spring4-spring-boot-4.md) — бекенд spring4 (Spring Boot 4 + Loom)
 - [20](./features/20-бекенд-spring27-spring-boot-2-7-легаси.md) — бекенд spring27 (Boot 2.7, Java 8, легаси)
+- [21](./features/21-бекенд-go-go-1-27-gin.md) — бекенд go (Go 1.27 + Gin + pgx)
 
 ### `decisions/` — ADR (почему выбрали так)
 
@@ -60,6 +61,7 @@
 - [adr-013-наблюдаемость-стенда-bare-манифесты-prometheus-gra.md](./decisions/adr-013-наблюдаемость-стенда-bare-манифесты-prometheus-gra.md) — стек наблюдаемости (Prometheus + Grafana + Loki/Promtail + …
 - [ADR-014](./decisions/adr-014-arch-модель-devst-clean-на-бекендах-fsd-на-фронтах.md) — arch-модель devst: Clean бекенды, FSD фронты, arch-linting
 - [ADR-015](./decisions/adr-015-java-бекенды-spring4-и-spring27.md) — Java-бекенды: spring4 (Boot 4) + spring27 (легаси), порты/JDBC
+- [ADR-016](./decisions/adr-016-go-бекенд-gin-pgx.md) — Go-бекенд: Gin + pgx, порт 8040, тулчейн вне репы
 
 ### `roadmap/` — что делаем и что осталось
 
@@ -77,8 +79,8 @@
 
 ### `log/` — журнал сессий
 
-- Последние: [2026-10-30-session-12-java-бекенды-spring4-boot-4-и-spring27-boot-2-7-ле.md](./log/2026-10-30-session-12-java-бекенды-spring4-boot-4-и-spring27-boot-2-7-ле.md) · [2026-10-30-session-11-arch-модель-devst-clean-бекенды-fsd-фронты-arch-li.md](./log/2026-10-30-session-11-arch-модель-devst-clean-бекенды-fsd-фронты-arch-li.md) · [2026-10-29-session-10-фаза-6-1-k8s-стенд-k3d-ingress-probes.md](./log/2026-10-29-session-10-фаза-6-1-k8s-стенд-k3d-ingress-probes.md).
-  Всего: 12 (старые — сортировкой имён файлов).
+- Последние: [2026-12-11-session-13-go-бекенд-gin-pgx-5-й-бекенд-витрины.md](./log/2026-12-11-session-13-go-бекенд-gin-pgx-5-й-бекенд-витрины.md) · [2026-10-30-session-12-java-бекенды-spring4-boot-4-и-spring27-boot-2-7-ле.md](./log/2026-10-30-session-12-java-бекенды-spring4-boot-4-и-spring27-boot-2-7-ле.md) · [2026-10-30-session-11-arch-модель-devst-clean-бекенды-fsd-фронты-arch-li.md](./log/2026-10-30-session-11-arch-модель-devst-clean-бекенды-fsd-фронты-arch-li.md).
+  Всего: 13 (старые — сортировкой имён файлов).
 
 ## Как искать
 
