@@ -1,7 +1,7 @@
 <!-- GENERATED из arch.model.json (фича 16, ADR-030). НЕ ПРАВИТЬ РУКАМИ: правь модель, затем devst arch canon -->
 # Архитектура: роли и границы
 
-> **Статус:** генерируемая проекция arch.model.json (ручные правки детектятся) · **Обновлено:** 2026-10-30
+> **Статус:** генерируемая проекция arch.model.json (ручные правки детектятся) · **Обновлено:** 2026-12-11
 > **Суть:** карта архитектурных ролей и разрешённых границ — правится через модель, не руками.
 
 > defaultDeny: да (не разрешено явно — запрещено)
@@ -50,6 +50,11 @@
 | angular/app | frontend/angular/src/app/app.* | — | FSD-слой app: корневой компонент, конфиг, роуты Angular |
 | angular/pages | frontend/angular/src/app/pages/** | slices (горизонтали слайсов запрещены) | FSD-слой pages: экраны-компоненты |
 | angular/shared | frontend/angular/src/app/shared/** | — | FSD-слой shared: сессия-сервис |
+| go/domain | backend/go/internal/domain/** | — | Clean: сущности и правила предметной области (контрактная ошибка, пагинация, промокоды, переходы статусов) — ни от кого не зависят (ADR-016) |
+| go/application | backend/go/internal/application/** | — | Clean: use-cases; pgx-репозитории инжектятся напрямую — приложение зависит от infrastructure (прагматичный Clean, ADR-015/016) |
+| go/infrastructure | backend/go/internal/infrastructure/** | — | Clean: адаптеры — PostgreSQL (pgx), JWT HS256, bcrypt $2y$, S3/MinIO, превью картинок (ADR-016) |
+| go/presentation | backend/go/internal/presentation/** | — | Clean: gin-хендлеры, middleware (bearer, роли, X-Cart-Token), формат ошибок контракта (ADR-016) |
+| go/composition | backend/go/cmd/** | — | Clean: composition root — конфиг, пул pgx, сервисы, роутер (ADR-016) |
 
 ## Границы (разрешённые импорты)
 
@@ -112,6 +117,16 @@ graph TD
   angular_app --> angular_pages
   angular_app --> angular_shared
   angular_pages --> angular_shared
+  go_application --> go_domain
+  go_application --> go_infrastructure
+  go_infrastructure --> go_domain
+  go_presentation --> go_application
+  go_presentation --> go_domain
+  go_presentation --> go_infrastructure
+  go_composition --> go_application
+  go_composition --> go_domain
+  go_composition --> go_infrastructure
+  go_composition --> go_presentation
 ```
 
 ## Контракты узлов

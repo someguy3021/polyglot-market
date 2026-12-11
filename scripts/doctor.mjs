@@ -42,6 +42,11 @@ const java = tryCmd("java", ["-version"]);
 if (java) ok("Java", java.split("\n")[0]);
 else warn("Java", "не найдена — нужны для `pnpm generate:clients` и бекендов spring4/spring27");
 
+// Go — бекенд go (ADR-016): запуск `cd backend/go && go run ./cmd/server`
+const go = tryCmd("go", ["version"]);
+if (go) ok("Go", go.split("\n")[0]);
+else warn("Go", "не найден — Go-бекенд (backend/go, ADR-016) запустить не получится");
+
 if (process.platform === "win32" && !runner) {
   const distro = config.wslDistro || detectWslDistro();
   console.log(`\n\x1b[33mWindows-native не поддерживается — используйте WSL2${distro ? ` (дистрибутив найден: ${distro})` : ""} (ADR-009).\x1b[0m`);

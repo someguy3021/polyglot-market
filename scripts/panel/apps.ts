@@ -55,6 +55,17 @@ export const APPS: AppSpec[] = [
     present: true,
   },
   {
+    // Go-бекенд (ADR-016): тулчейн вне репы (см. AGENTS.md), порт через флаг --port
+    key: "go",
+    title: "Go API (Gin)",
+    kind: "backend",
+    cwd: "backend/go",
+    command: "go run ./cmd/server --port={port}",
+    defaultPort: 8040,
+    healthPath: "/health",
+    present: true,
+  },
+  {
     key: "quasar",
     title: "Vue 3 + Quasar",
     kind: "frontend",

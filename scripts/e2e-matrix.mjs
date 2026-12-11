@@ -33,6 +33,8 @@ const BACKENDS = {
   // Java-бекенды (ADR-015): сборка через mvnw (сам качает Maven), порт через PORT env
   spring4:  { port: 8020, health: "http://127.0.0.1:8020/health", dir: "backend/spring4",  jar: "target/spring4-1.0.0.jar" },
   spring27: { port: 8030, health: "http://127.0.0.1:8030/health", dir: "backend/spring27", jar: "target/spring27-1.0.0.jar" },
+  // Go-бекенд (ADR-016): сборка через go build, бинарь server(.exe), порт через PORT env
+  go: { port: 8040, health: "http://127.0.0.1:8040/health", dir: "backend/go", bin: win ? "server.exe" : "server" },
 };
 
 const killPort = (port) => {
@@ -65,6 +67,16 @@ async function upBackend(name) {
     const build = spawnSync(mvnw, ["-q", "package", "-DskipTests"], { cwd: b.dir, stdio: "inherit", shell: win });
     if (build.status !== 0) throw new Error(`${name} build упал`);
     spawn("java", ["-jar", b.jar], {
+      cwd: b.dir,
+      env: { ...process.env, PORT: String(b.port) },
+      stdio: "ignore",
+      shell: win,
+    });
+  } else if (name === "go") {
+    const gobin = win ? "go.exe" : "go";
+    const build = spawnSync(gobin, ["build", "-o", b.bin, "./cmd/server"], { cwd: b.dir, stdio: "inherit", shell: win });
+    if (build.status !== 0) throw new Error("go build упал (нужен Go 1.27+ на PATH, см. ADR-016)");
+    spawn(b.bin, [], {
       cwd: b.dir,
       env: { ...process.env, PORT: String(b.port) },
       stdio: "ignore",
