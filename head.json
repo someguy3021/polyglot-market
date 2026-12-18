@@ -1,14 +1,119 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T15:50:51.764Z",
- "lamport": 158,
- "events": 158,
+ "generatedAt": "2026-12-18T14:31:48.495Z",
+ "lamport": 243,
+ "events": 243,
  "seq": {
-  "task": 0,
+  "task": 4,
   "pending": 0,
   "itemPending": 0
  },
- "tasks": [],
+ "tasks": [
+  {
+   "kind": "question",
+   "status": "open",
+   "title": "Имя и бренд проекта: оставить polyglot-market или переименовать до публикации",
+   "body": "Рабочее имя: репо polyglot-market, бренд Polyglot Market. Альтернативы: OmniMarket, ManyShop… Срок «до фазы 2» просрочен (фазы 2–4 готовы): переименование затронет пакеты/панель/README/экстракты — либо оставить как есть, либо переименовать ДО публикации (фаза 5). Ждёт автора.",
+   "urgency": 0,
+   "part": "",
+   "source": "docs/open-questions.md (миграция 2026-12-18)",
+   "wait_note": "",
+   "created_at": "2026-12-18",
+   "started_at": null,
+   "updated_at": "2026-12-18",
+   "closed_at": null,
+   "closed_commit": null,
+   "tags": [],
+   "verify_level": null,
+   "verify_date": null,
+   "verify_actor": null,
+   "id": "T-1",
+   "num": 1,
+   "stable": "t_352c976d686eed0d",
+   "lw": [
+    223,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "title": "Озвучка видео: RU-голос + EN-сабы или наоборот",
+   "body": "Решить при записи видео (фаза 5); на код не влияет. Отложено сознательно — не блокирует разработку.",
+   "urgency": 0,
+   "part": "",
+   "source": "docs/open-questions.md (миграция 2026-12-18)",
+   "wait_note": "",
+   "created_at": "2026-12-18",
+   "started_at": null,
+   "updated_at": "2026-12-18",
+   "closed_at": null,
+   "closed_commit": null,
+   "tags": [],
+   "verify_level": null,
+   "verify_date": null,
+   "verify_actor": null,
+   "id": "T-2",
+   "num": 2,
+   "stable": "t_53bea8e51736d6cf",
+   "lw": [
+    224,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "title": "Состав публикуемых экстрактов: все 14 или по вакансиям",
+   "body": "Выкладывать все 14 экстрактов фабрики или подбирать по вакансиям? Решение при публикации (фаза 5); влияет только на профиль GitHub. Отложено сознательно.",
+   "urgency": 0,
+   "part": "",
+   "source": "docs/open-questions.md (миграция 2026-12-18)",
+   "wait_note": "",
+   "created_at": "2026-12-18",
+   "started_at": null,
+   "updated_at": "2026-12-18",
+   "closed_at": null,
+   "closed_commit": null,
+   "tags": [],
+   "verify_level": null,
+   "verify_date": null,
+   "verify_actor": null,
+   "id": "T-3",
+   "num": 3,
+   "stable": "t_e6629c2b2b155a82",
+   "lw": [
+    225,
+    "r-2ac289da"
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "title": "Пробелы devst arch-тулзы — ждём ответа автора devst",
+   "body": "Передано автору devst 2026-10-30 (ADR-014). Пункты: PHP-граф без рёбер (laravel blast слепой); нет слоя топологии в arch-модели; arch detect пустой каркас на монорепе; extends — один пресет; 400 непокрытых файлов вне проверок; public-api на однофайловых слайсах; arch check не предупреждает о протухшем графе. Факт 2026-12-18: в CLI v1.28 появились deploy-модель (фича 18, deploy check/map) и бейзлайн/ratchet — пункт про топологию частично закрыт инструментально; сверка на репе — при закрытии задачи. Ждём ответа автора devst.",
+   "urgency": 0,
+   "part": "",
+   "source": "ADR-014 / docs/open-questions.md (миграция 2026-12-18)",
+   "wait_note": "",
+   "created_at": "2026-12-18",
+   "started_at": null,
+   "updated_at": "2026-12-18",
+   "closed_at": null,
+   "closed_commit": null,
+   "tags": [],
+   "verify_level": null,
+   "verify_date": null,
+   "verify_actor": null,
+   "id": "T-4",
+   "num": 4,
+   "stable": "t_4bda344e188ae52d",
+   "lw": [
+    226,
+    "r-2ac289da"
+   ]
+  }
+ ],
  "pendings": [],
  "freeze": {
   "rows": [],
@@ -31,9 +136,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    1,
+    233,
     "r-2ac289da"
    ]
   },
@@ -53,9 +158,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    2,
+    233,
     "r-2ac289da"
    ]
   },
@@ -75,9 +180,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    3,
+    233,
     "r-2ac289da"
    ]
   },
@@ -97,9 +202,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    4,
+    233,
     "r-2ac289da"
    ]
   },
@@ -119,9 +224,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    5,
+    234,
     "r-2ac289da"
    ]
   },
@@ -141,9 +246,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    6,
+    234,
     "r-2ac289da"
    ]
   },
@@ -163,9 +268,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    7,
+    234,
     "r-2ac289da"
    ]
   },
@@ -185,9 +290,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    8,
+    235,
     "r-2ac289da"
    ]
   },
@@ -207,9 +312,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    9,
+    235,
     "r-2ac289da"
    ]
   },
@@ -229,9 +334,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    10,
+    235,
     "r-2ac289da"
    ]
   },
@@ -251,9 +356,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    11,
+    235,
     "r-2ac289da"
    ]
   },
@@ -273,9 +378,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    12,
+    236,
     "r-2ac289da"
    ]
   },
@@ -295,9 +400,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    13,
+    236,
     "r-2ac289da"
    ]
   },
@@ -317,9 +422,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    14,
+    237,
     "r-2ac289da"
    ]
   },
@@ -339,9 +444,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    15,
+    237,
     "r-2ac289da"
    ]
   },
@@ -361,9 +466,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    16,
+    237,
     "r-2ac289da"
    ]
   },
@@ -383,9 +488,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    17,
+    237,
     "r-2ac289da"
    ]
   },
@@ -405,9 +510,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    18,
+    237,
     "r-2ac289da"
    ]
   },
@@ -427,9 +532,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    19,
+    237,
     "r-2ac289da"
    ]
   },
@@ -449,9 +554,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    20,
+    237,
     "r-2ac289da"
    ]
   },
@@ -471,9 +576,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    21,
+    237,
     "r-2ac289da"
    ]
   },
@@ -493,9 +598,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    22,
+    237,
     "r-2ac289da"
    ]
   },
@@ -515,9 +620,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    23,
+    237,
     "r-2ac289da"
    ]
   },
@@ -537,9 +642,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    24,
+    238,
     "r-2ac289da"
    ]
   },
@@ -559,9 +664,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    25,
+    238,
     "r-2ac289da"
    ]
   },
@@ -581,9 +686,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    26,
+    238,
     "r-2ac289da"
    ]
   },
@@ -603,9 +708,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    27,
+    238,
     "r-2ac289da"
    ]
   },
@@ -625,9 +730,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    28,
+    238,
     "r-2ac289da"
    ]
   },
@@ -647,9 +752,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    29,
+    238,
     "r-2ac289da"
    ]
   },
@@ -669,9 +774,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    30,
+    239,
     "r-2ac289da"
    ]
   },
@@ -691,9 +796,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    31,
+    239,
     "r-2ac289da"
    ]
   },
@@ -713,9 +818,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    32,
+    239,
     "r-2ac289da"
    ]
   },
@@ -735,9 +840,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    33,
+    239,
     "r-2ac289da"
    ]
   },
@@ -757,9 +862,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    34,
+    239,
     "r-2ac289da"
    ]
   },
@@ -779,9 +884,9 @@
    "humanDate": "",
    "humanActor": "",
    "humanNote": "",
-   "updatedAt": "2026-10-30",
+   "updatedAt": "2026-12-18",
    "lw": [
-    35,
+    239,
     "r-2ac289da"
    ]
   }
