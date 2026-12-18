@@ -1,0 +1,18 @@
+{
+  "lang": "ru",
+  "actor": "@author",
+  "errorLog": "errors",
+  "features": {
+    "canon-check": "on",
+    "registry-board": "on",
+    "links": "on",
+    "freeze-ui-check": "on",
+    "reminders": "on",
+    "bugs": "on",
+    "mcp": "on",
+    "code-graph": "on",
+    "code-git": "on",
+    "code-health": "on",
+    "docs-search": "on"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "terms": [
+    {
+      "id": "product",
+      "term": "Товар",
+      "def": "Единица каталога маркетплейса: продавец публикует, покупатель добавляет в корзину; несёт картинки (MinIO) и цену.",
+      "detail": "Выведено агентом из канона: общий контракт всех 5 бекендов и общая схема БД. Уточнить у автора формулировку.",
+      "aliases": ["продукт", "Product", "item"],
+      "status": "hypothesis",
+      "updated": "2026-12-18",
+      "files": [
+        { "path": "shared/api-spec/openapi.yaml", "why": "пути /products — источник правды" },
+        { "path": "shared/db/migrations", "why": "таблицы товаров в общей схеме" },
+        { "path": "backend/nestjs/src/domain", "why": "доменная модель (Clean)" }
+      ],
+      "docs": ["ADR-008"]
+    },
+    {
+      "id": "order",
+      "term": "Заказ",
+      "def": "Оформленная покупка покупателя; создание идемпотентно через Idempotency-Key.",
+      "detail": "Выведено агентом из ADR-011 и контракта. Переходы статусов заказа покрыты юнит-тестами (паритет ContractLogic у Go).",
+      "aliases": ["Order", "покупка"],
+      "status": "hypothesis",
+      "updated": "2026-12-18",
+      "files": [
+        { "path": "shared/api-spec/openapi.yaml", "why": "пути /orders" },
+        { "path": "backend/nestjs/src/domain", "why": "переходы статусов заказа" },
+        { "path": "backend/go/internal", "why": "юниты переходов статусов (паритет ContractLogicTest)" }
+      ],
+      "docs": ["ADR-011"]
+    },
+    {
+      "id": "cart",
+      "term": "Корзина",
+      "def": "Набор товаров у покупателя до оформления заказа.",
+      "detail": "Выведено агентом из контракта (пути корзины).",
+      "aliases": ["Cart"],
+      "status": "hypothesis",
+      "updated": "2026-12-18",
+      "files": [
+        { "path": "shared/api-spec/openapi.yaml", "why": "пути корзины" }
+      ]
+    },
+    {
+      "id": "promo-code",
+      "term": "Промокод",
+      "def": "Код скидки, применяемый к заказу; чистая логика валидации покрыта юнитами всех бекендов.",
+      "detail": "Выведено агентом: AGENTS таблица «Юниты Go — промокоды», паритет ContractLogic.",
+      "aliases": ["промо-код", "PromoCode"],
+      "status": "hypothesis",
+      "updated": "2026-12-18",
+      "files": [
+        { "path": "backend/go/internal", "why": "юниты промокодов (go test)" },
+        { "path": "backend/nestjs/src/domain", "why": "vitest-юниты" }
+      ]
+    },
+    {
+      "id": "user-role",
+      "term": "Роль пользователя",
+      "def": "Одна из: покупатель, продавец, админ, модератор; определяет права в API.",
+      "detail": "Из канона фичи 02 (решение 2026-10-19). Демо-аккаунты всех ролей — *@demo.dev / password (сидами).",
+      "aliases": ["роль", "role"],
+      "status": "hypothesis",
+      "updated": "2026-12-18",
+      "files": [
+        { "path": "shared/api-spec/openapi.yaml", "why": "авторизация и роли в контракте" },
+        { "path": "shared/db/migrations", "why": "пользователи и роли в схеме" }
+      ],
+      "docs": ["фича 02"]
+    },
+    {
+      "id": "contract",
+      "term": "Контракт",
+      "def": "Общий OpenAPI-контракт API — источник правды для всех 5 бекендов и 7 фронтов.",
+      "detail": "Решение автора 2026-10-19 (ADR-004): OpenAPI 3.0.3, SDK typescript-axios генерируется и коммитится (packages/api-client). Каждый новый эндпоинт = conformance-кейсы в том же PR (ADR-005).",
+      "aliases": ["OpenAPI-контракт", "api-spec", "спека"],
+      "status": "hypothesis",
+      "updated": "2026-12-18",
+      "files": [
+        { "path": "shared/api-spec/openapi.yaml", "why": "канон контракта" },
+        { "path": "packages/api-client", "why": "сгенерированный SDK (в git)" },
+        { "path": "packages/conformance", "why": "проверка соответствия контракту" }
+      ],
+      "docs": ["ADR-004", "ADR-005"]
+    },
+    {
+      "id": "conformance",
+      "term": "Conformance",
+      "def": "Тесты соответствия живого бекенда контракту (17/17 на каждый бекенд).",
+      "detail": "Запуск против бекенда: CONFORMANCE_BASE_URL=http://127.0.0.1:8010 pnpm conformance.",
+      "aliases": ["конформанс", "conformance-тесты"],
+      "status": "hypothesis",
+      "updated": "2026-12-18",
+      "files": [
+        { "path": "packages/conformance", "why": "сами тесты" }
+      ],
+      "docs": ["ADR-005"]
+    },
+    {
+      "id": "extract",
+      "term": "Экстракт",
+      "def": "Автономное репо-выжимка «1 фронт × 1 бек», создаваемое фабрикой соседней папкой ../<имя>.",
+      "detail": "Фабрика публичная, с lockfile и честной git-историей (ADR-010). 14 экстрактов в матрице (2×7).",
+      "aliases": ["выжимка", "extract-репо"],
+      "status": "hypothesis",
+      "updated": "2026-12-18",
+      "files": [
+        { "path": "scripts/extract-stack.mjs", "why": "фабрика (pnpm extract)" },
+        { "path": "scripts/test-extracts.mjs", "why": "матричный тест фабрики 14/14" }
+      ],
+      "docs": ["ADR-010"]
+    }
+  ]
+}

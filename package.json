@@ -2,7 +2,7 @@
   "name": "polyglot-market",
   "version": "0.1.0",
   "private": true,
-  "description": "One API contract — 4 backends (Laravel, NestJS, Spring Boot 4, Spring Boot 2.7 legacy) — 7 frontends. Marketplace megarepo showcase.",
+  "description": "One API contract — 5 backends (Laravel, NestJS, Spring Boot 4, Spring Boot 2.7 legacy, Go + Gin) — 7 frontends. Marketplace megarepo showcase.",
   "packageManager": "pnpm@10.16.1",
   "engines": {
     "node": ">=24"
@@ -19,6 +19,7 @@
     "generate:clients": "node scripts/generate-clients.mjs",
     "spec:lint": "pnpm --dir packages/conformance run lint:spec",
     "conformance": "pnpm --dir packages/conformance test",
+    "test": "node scripts/test-units.mjs",
     "start": "tsx scripts/panel/manager.ts",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json --noEmit",

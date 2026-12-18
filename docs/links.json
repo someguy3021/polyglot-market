@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "neighbors": [
+    {
+      "id": "devst",
+      "name": "zcode/devst",
+      "path": "../zcode/devst",
+      "role": "producer",
+      "note": "Монорепа CLI dev-standard: источник стандарта, скилла и SEA-бинаря (деплой D:/()Store/_tools/devst); обновления — только её собственным процессом (build:sea → деплой → integrations install)",
+      "pins": [
+        {
+          "id": "standard-readme",
+          "target": "docs/standard/README.md",
+          "note": "Канон dev-standard — сверять версионный блок при апгрейдах (тир-метка в docs/README.md)"
+        }
+      ]
+    }
+  ]
+}
