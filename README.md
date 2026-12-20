@@ -42,6 +42,30 @@ Five interchangeable implementations of the same 34-operation contract — pick 
 
 Full local run: `pnpm check:all` (spec lint + unit + conformance + live-pair E2E). Java and Go backends join the matrix on demand — `pnpm e2e:matrix --back=spring4` / `--back=spring27` / `--back=go` (7/7 frontends each).
 
+## The codebase in numbers
+
+One marketplace, five backends, seven frontends — and here is what that actually weighs (snapshot via `devst stats`, HEAD `418021a`, 2026-12-20):
+
+> **~90,000 lines in the repository — ~71,500 of them actual code.**
+
+- **~38,700 lines written by human hands** across 546 tracked files — **~32,700 of them code**, in **ten-plus languages and formats**.
+- The other **~38,800 code lines are OpenAPI-generated clients**: a machine wrote them, and we only hold them accountable — conformance 17/17.
+
+Every major stack gets a full production-grade implementation of the same 34 operations:
+
+| Language / stack | Where it lives | Files | Lines of code |
+|---|---|---|---|
+| TypeScript | NestJS backend, all 7 frontends, control panel, tooling | 119 | 6,858 |
+| Java | Spring Boot 4 **and** Spring Boot 2.7 backends | 76 | 5,346 |
+| Go | The Go backend (Gin + pgx) | 31 | 3,572 |
+| YAML | The OpenAPI contract, Kubernetes manifests, CI | 27 | 3,532 |
+| JavaScript | Panel & extract-factory scripts, tooling | 43 | 2,601 |
+| Vue | Quasar / Vue 2 / Nuxt single-file components | 32 | 2,264 |
+| PHP | The Laravel backend | 47 | 1,707 |
+| SQL | The shared schema — the single source of structure | 1 | 139 |
+
+And the scaffolding that makes it a showcase rather than a pile of code: **71 documentation files (~4,200 lines, ~9% of the repo)**, a **1,314-line OpenAPI contract** every backend answers identically, and an architecture model whose boundaries are linted to **0 violations**. No line of it is a stub — each stack runs the same real marketplace, and the test matrix proves it.
+
 ## Documentation
 
 | Doc | What's inside |
